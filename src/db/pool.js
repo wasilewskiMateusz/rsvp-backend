@@ -1,11 +1,9 @@
 const { Pool } = require('pg');
 
+// Konfiguracja dla Supabase (production) i lokalnego Dockera (development)
 const pool = new Pool({
-  host: process.env.DB_HOST || 'localhost',
-  port: process.env.DB_PORT || 5432,
-  database: process.env.DB_NAME || 'wedding_rsvp',
-  user: process.env.DB_USER || 'postgres',
-  password: process.env.DB_PASSWORD || 'postgres',
+  connectionString: process.env.DATABASE_URL || 'postgresql://postgres:postgres@localhost:5432/wedding_rsvp',
+  ssl: process.env.NODE_ENV === 'production' ? { rejectUnauthorized: false } : false
 });
 
 module.exports = pool;
